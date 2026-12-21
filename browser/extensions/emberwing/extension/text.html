@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emberwing · File reader</title>
+<link rel="stylesheet" href="ui.css">
+<body>
+<header><img src="dragon.png" alt=""><strong>EMBERWING / ALPHA005</strong></header>
+<h1>Read a large transcript</h1>
+<p>Open a local UTF-8 text file, log or Markdown document. Only 20 lines appear at once. Search scans the file on your device.</p>
+<label>Choose file <input type="file" id="text-file" accept=".txt,.md,.log,.csv,text/plain"></label>
+<button id="text-close" class="secondary" hidden>Close file</button>
+<section id="text-controls" hidden>
+<h2 id="text-name"></h2>
+<form id="text-search"><input id="text-query" type="search" required aria-label="Search text" placeholder="Search all lines"><button>Find next</button></form>
+<nav><button id="text-first">First</button><button id="text-prev">Previous</button><button id="text-next">Next</button><button id="text-last">Last</button></nav>
+</section>
+<output id="text-status"></output>
+<main id="text-rows"></main>
+<script src="pages.js"></script>
+<script src="text-view.js"></script>
+</body>
+</html>

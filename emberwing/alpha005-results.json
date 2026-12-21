@@ -1,0 +1,49 @@
+{
+  "platform": "linux",
+  "node": "v24.24.0",
+  "bytes": 102400000,
+  "trials": [
+    {
+      "mode": "whole",
+      "peakMiB": 354.41015625,
+      "elapsedMs": 331,
+      "count": 100000,
+      "hit": 99999
+    },
+    {
+      "mode": "pages",
+      "peakMiB": 114.12109375,
+      "elapsedMs": 428,
+      "count": 100000,
+      "hit": 99999
+    },
+    {
+      "mode": "pages",
+      "peakMiB": 116.56640625,
+      "elapsedMs": 511,
+      "count": 100000,
+      "hit": 99999
+    },
+    {
+      "mode": "whole",
+      "peakMiB": 354.32421875,
+      "elapsedMs": 298,
+      "count": 100000,
+      "hit": 99999
+    },
+    {
+      "mode": "whole",
+      "peakMiB": 354.44140625,
+      "elapsedMs": 253,
+      "count": 100000,
+      "hit": 99999
+    },
+    {
+      "mode": "pages",
+      "peakMiB": 120.58203125,
+      "elapsedMs": 353,
+      "count": 100000,
+      "hit": 99999
+    }
+  ]
+}

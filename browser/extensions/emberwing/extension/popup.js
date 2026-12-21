@@ -26,3 +26,4 @@ async function check(type) {
 }
 el("toggle").onclick = () => check("toggle");
 check("status");
+el("large").onclick = () => browser.tabs.create({ url: browser.runtime.getURL("text.html") });

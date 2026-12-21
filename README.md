@@ -9,6 +9,10 @@ Emberwing started with a frustrating problem on Fedora. A long conversation coul
 
 **Status · Experimental source build.** The current work covers desktop branding, build identity and a synthetic long-page test. Windows and macOS packaging remain unverified. Do not distribute the upstream Windows stub installer, which still targets Mozilla downloads. Memory and responsiveness improvements still need to be measured.
 
+## Alpha005 · Large-file reader
+
+[Read large files offline](emberwing/Alpha005.md) from the built-in extension or a portable HTML page. The reader indexes 20-line pages and searches across them. A standalone Node.js benchmark showed lower peak memory and slower full-file searches. Live browser performance remains unmeasured.
+
 ## Build on Linux
 
 From a full checkout on Fedora or another supported Linux distribution, run the following command. Bootstrap installs build dependencies and may prompt for system packages. The source build uses one job at reduced priority.
