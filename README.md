@@ -7,7 +7,9 @@
 
 Emberwing started with a frustrating problem on Fedora. A long conversation could take so much memory that reopening the tab became difficult. Our first engineering goal is to find where that memory goes and keep the browser responsive as the page grows.
 
-**Status · Experimental source build.** The current work covers desktop branding, build identity and a synthetic long-page test. Windows and macOS packaging remain unverified. Do not distribute the upstream Windows stub installer, which still targets Mozilla downloads. Memory and responsiveness improvements still need to be measured.
+**Alpha003 · Experimental source build.** Open `about:emberwing` after building to read a local transcript or compare two ways to render 10,000 sample messages. Live websites are unchanged. Fedora memory results are pending.
+
+[Build and benchmark Alpha003 on Fedora](emberwing/Alpha003.md) with `bash emberwing/alpha003-fedora.sh`. This runs the build and four comparison cases. For a build without measurement, use the steps below.
 
 ## Build on Linux
 

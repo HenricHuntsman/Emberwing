@@ -14,4 +14,4 @@ bin="$PWD/obj-emberwing/dist/bin/emberwing"
 test -x "$bin"
 "$bin" --version | grep -F Emberwing
 printf 'Launch with a fresh test profile using\n'
-printf '  %q -no-remote -profile "$(mktemp -d)" %q\n' "$bin" "$PWD/emberwing/long-page.html"
+printf '  %q -no-remote -profile "$(mktemp -d)" %q\n' "$bin" "about:emberwing"

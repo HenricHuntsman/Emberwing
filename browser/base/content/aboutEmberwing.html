@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation reader · Emberwing Alpha003</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome:; style-src chrome:; img-src chrome:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="chrome://browser/content/aboutEmberwing.css">
+<body>
+<header><img src="chrome://branding/content/icon64.png" alt=""><div><small>EMBERWING / ALPHA003</small><h1>Conversation reader</h1></div></header>
+<p>Read a local text transcript, one non-empty line per message. Open a UTF-8 text file up to 8 MiB and 50,000 messages. No upload is required.</p>
+<p><label>Open transcript <input type="file" id="file" accept=".txt,text/plain"></label>
+<button id="demo">Use sample</button></p>
+<nav aria-label="Rendering mode">
+  <button id="windowed" aria-pressed="true">Visible range</button>
+  <button id="full" aria-pressed="false">Full conversation</button>
+  <label>Sample size <select id="size"><option>1000</option><option selected>10000</option></select></label>
+</nav>
+<form id="search">
+  <input id="query" aria-label="Find text in all messages" placeholder="Try “lighthouse” or “Message 8765”" required>
+  <button type="submit">Find next</button>
+  <button type="button" id="first">First</button><button type="button" id="last">Last</button>
+</form>
+<div id="notice" role="status"></div>
+<section id="feed" tabindex="0" aria-label="Synthetic conversation" role="list"></section>
+<output id="stats"></output>
+<footer><button id="save">Save run data</button><span>Timings include two animation frames. Memory is not measured.</span></footer>
+<details><summary>What changes between runs?</summary>
+<p>Both modes retain every message as text. Visible range creates only nearby message elements, with eight extra rows on each side. Full conversation creates every element. For a fair comparison, reload between runs and alternate which mode goes first.</p>
+<p>Use full mode for browser Find, printing, copying across distant rows and screen reader checks. The lab uses fixed-height rows with internal scrolling for enlarged text. The reader does not modify live websites. Run data contains timings and counts only.</p></details>
+<script src="chrome://browser/content/aboutEmberwing.js"></script>
+</body>
+</html>
