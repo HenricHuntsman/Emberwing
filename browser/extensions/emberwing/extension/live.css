@@ -5,3 +5,11 @@
     contain-intrinsic-block-size: auto 360px;
   }
 }
+
+@media screen {
+  :root[data-emberwing-recent]:not([data-emberwing-paused]) main
+    :nth-last-child(n + 21 of :is(article, section):is([data-testid^="conversation-turn-"], [data-turn-id])):not(:focus-within) {
+    --emberwing-older: 1;
+    display: none;
+  }
+}

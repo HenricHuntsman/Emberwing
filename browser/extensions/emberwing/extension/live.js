@@ -3,11 +3,18 @@
 const selector = 'main :is(article, section):is([data-testid^="conversation-turn-"], [data-turn-id])';
 const pauseAttribute = "data-emberwing-paused";
 
+const recentAttribute = "data-emberwing-recent";
 function statusReport() {
   const turns = document.querySelectorAll(selector);
+  const recent = document.documentElement.hasAttribute(recentAttribute);
   const first = turns[0];
+  const last = turns[turns.length - 1];
   return {
     count: turns.length,
+    recent,
+    compactApplied: Boolean(recent && turns.length > 20 &&
+      getComputedStyle(first).getPropertyValue("--emberwing-older").trim() === "1" &&
+      getComputedStyle(first).display === "none" && getComputedStyle(last).display !== "none"),
     paused: document.documentElement.hasAttribute(pauseAttribute),
     active: Boolean(first && getComputedStyle(first).contentVisibility === "auto"),
   };
@@ -33,7 +40,16 @@ function snapshot() {
 browser.runtime.onMessage.addListener((message, sender) => {
   if (sender.id !== browser.runtime.id) return undefined;
   if (message.type === "copy") return Promise.resolve(snapshot());
-  if (message.type === "toggle") document.documentElement.toggleAttribute(pauseAttribute);
+  const root = document.documentElement;
+  if (message.type === "recent") {
+    root.removeAttribute(pauseAttribute);
+    root.toggleAttribute(recentAttribute);
+    return Promise.resolve(statusReport());
+  }
+  if (message.type === "toggle") {
+    root.toggleAttribute(pauseAttribute);
+    if (root.hasAttribute(recentAttribute)) root.removeAttribute(recentAttribute);
+  }
   if (message.type === "toggle" || message.type === "status") {
     return Promise.resolve(statusReport());
   }

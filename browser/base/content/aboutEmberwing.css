@@ -23,3 +23,11 @@
   #query { flex:1; min-width:9rem }
   #notice { min-height:1.5rem }
 article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#lab { margin-block: 2rem; }
+#lab summary { cursor: pointer; }
+#text-rows p { display:grid; grid-template-columns:5rem 1fr; gap:1rem; margin:0; padding:.45rem 0; }
+#text-rows strong { text-align:right; font-variant-numeric:tabular-nums; user-select:none; }
+#text-rows span, #text-rows mark { white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; }
+#text-name { overflow-wrap:anywhere; }
+#text-status { display:block; margin:1rem 0; }

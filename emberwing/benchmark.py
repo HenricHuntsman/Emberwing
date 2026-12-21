@@ -23,6 +23,9 @@ def fixture(directory):
         name = "aboutEmberwing." + ext
         shutil.copyfile(SRC / name, directory / name)
     shutil.copyfile(ROOT / "browser/branding/unofficial/default64.png", directory / "icon.png")
+    extension = ROOT / "browser/extensions/emberwing/extension"
+    for src, dest in (("pages.js", "emberwingPages.js"), ("text-view.js", "emberwingTextView.js")):
+        shutil.copyfile(extension / src, directory / dest)
     html = (SRC / "aboutEmberwing.html").read_text()
     html = html.replace("chrome://browser/content/", "").replace(
         "chrome://branding/content/icon64.png", "icon.png"
@@ -83,6 +86,7 @@ def trial(args):
                     "return document.querySelector('#feed')?.dataset.ready"
                 ) == value)
 
+            run("document.getElementById('lab').open = true")
             ready("visible")
             if mode == "full":
                 run("document.querySelector('#full').click()")

@@ -1,4 +1,6 @@
+"use strict";
 
+function startLab() {
   const el = id => document.getElementById(id);
   const feed = el("feed");
   const runs = [];
@@ -160,3 +162,12 @@
   };
   window.addEventListener("resize", () => rebuild(windowed));
   reset();
+}
+
+const lab = document.getElementById("lab");
+lab.addEventListener("toggle", function activate() {
+  if (lab.open) {
+    lab.removeEventListener("toggle", activate);
+    startLab();
+  }
+});

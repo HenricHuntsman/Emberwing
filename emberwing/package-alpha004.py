@@ -8,7 +8,7 @@ import sys
 src = Path(__file__).resolve().parents[1] / "browser/extensions/emberwing/extension"
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
 out.mkdir(parents=True, exist_ok=True)
-with ZipFile(out / "Emberwing-Alpha005.zip", "w", ZIP_DEFLATED) as archive:
+with ZipFile(out / "Emberwing-Alpha006.zip", "w", ZIP_DEFLATED) as archive:
     for file in sorted(src.iterdir()):
         if file.suffix in {".css", ".js", ".html", ".png", ".json"}:
             archive.write(file, file.name)
@@ -34,5 +34,5 @@ def standalone(template, scripts, output):
     (out / output).write_text(html, encoding="utf-8")
 
 
-standalone("reader.html", ("export.js", "reader.js"), "Emberwing-Recovery-Alpha005.html")
-standalone("text.html", ("pages.js", "text-view.js"), "Emberwing-Reader-Alpha005.html")
+standalone("reader.html", ("export.js", "reader.js"), "Emberwing-Recovery-Alpha006.html")
+standalone("text.html", ("pages.js", "text-view.js"), "Emberwing-Reader-Alpha006.html")

@@ -16,7 +16,7 @@ const turns = Array.from({ length: 10000 }, (_, i) => ({
 }));
 const document = {
   documentElement: {
-    hasAttribute: () => paused,
+    hasAttribute: key => key === "data-emberwing-paused" && paused,
     toggleAttribute: () => { paused = !paused; },
   },
   querySelectorAll: () => turns,

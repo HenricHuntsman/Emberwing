@@ -9,6 +9,12 @@ Emberwing started with a frustrating problem on Fedora. A long conversation coul
 
 **Status · Experimental source build.** The current work covers desktop branding, build identity and a synthetic long-page test. Windows and macOS packaging remain unverified. Do not distribute the upstream Windows stub installer, which still targets Mozilla downloads. Memory and responsiveness improvements still need to be measured.
 
+## Alpha006 · Live ChatGPT comparison
+
+Use `about:emberwing` for file-backed reading. On ChatGPT press **Alt+Shift+Y → Show newest 20 turns** for an optional compact view. Earlier messages remain in the site's memory.
+
+Run `bash emberwing/alpha006-fedora.sh` to build and compare a signed-in conversation with stock Firefox. [Follow the live test guide](emberwing/Alpha006.md). Live memory results are pending.
+
 ## Alpha005 · Large-file reader
 
 [Read large files offline](emberwing/Alpha005.md) from the built-in extension or a portable HTML page. The reader indexes 20-line pages and searches across them. A standalone Node.js benchmark showed lower peak memory and slower full-file searches. Live browser performance remains unmeasured.

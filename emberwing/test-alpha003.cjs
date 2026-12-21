@@ -14,6 +14,7 @@ class Element {
     this.clientHeight = 616;
     this.scrollTop = 0;
   }
+  click() {}
   setAttribute(k, v) { this.attrs[k] = String(v); }
   removeAttribute(k) { delete this.attrs[k]; }
   append(...items) {
@@ -26,16 +27,20 @@ class Element {
     return this.children.find(c => value ? c.attrs[attr] === value : attr in c.attrs);
   }
 }
-const nodes = {size:{value:"10000"}};
+let saved, openLab;
+const nodes = {lab:{open:true, removeEventListener() {}, addEventListener(type, fn) { openLab = fn; }}, size:{value:"10000"}};
 const document = {
   getElementById: id => nodes[id] ??= new Element(id),
   createElement: tag => new Element(tag),
   createDocumentFragment: () => new Element("fragment"),
 };
 const context = vm.createContext({
+  Blob, URL:{createObjectURL(blob) { saved = blob; }}, setTimeout() {},
   document, performance, window:{addEventListener() {}}, requestAnimationFrame:fn => fn(),
 });
 vm.runInContext(script, context);
+assert.equal(nodes.feed, undefined);
+openLab();
 const count = () => nodes.feed.querySelectorAll("article").length;
 async function test() {
   assert.equal(count(), 12);
@@ -58,7 +63,8 @@ async function test() {
   assert.equal(count(), 3);
   assert.equal(nodes.feed.querySelectorAll("article")[1].children[1].textContent,
     "<script>alert(1)</script>");
-  assert(!vm.runInContext("JSON.stringify(runs)", context).includes("alert"));
+  nodes.save.onclick();
+  assert(!(await saved.text()).includes("alert"));
   await load("x", 8 * 1024 * 1024 + 1);
   assert.match(nodes.notice.textContent, /8 MiB/);
   await load("x\n".repeat(50001));

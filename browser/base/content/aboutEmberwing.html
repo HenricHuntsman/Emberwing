@@ -2,11 +2,24 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conversation reader · Emberwing Alpha003</title>
+<title>Conversation reader · Emberwing Alpha006</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome:; style-src chrome:; img-src chrome:; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="chrome://browser/content/aboutEmberwing.css">
 <body>
-<header><img src="chrome://branding/content/icon64.png" alt=""><div><small>EMBERWING / ALPHA003</small><h1>Conversation reader</h1></div></header>
+<header><img src="chrome://branding/content/icon64.png" alt=""><div><small>EMBERWING / ALPHA006</small><h1>Conversation reader</h1></div></header>
+<p>Open a local UTF-8 text file, log or Markdown document. Only 20 lines appear at once. Search scans the file on your device.</p>
+<label>Choose file <input type="file" id="text-file" accept=".txt,.md,.log,.csv,text/plain"></label>
+<button id="text-close" class="secondary" hidden>Close file</button>
+<section id="text-controls" hidden>
+<h2 id="text-name"></h2>
+<form id="text-search"><input id="text-query" type="search" required aria-label="Search text" placeholder="Search all lines"><button>Find next</button></form>
+<nav><button id="text-first">First</button><button id="text-prev">Previous</button><button id="text-next">Next</button><button id="text-last">Last</button></nav>
+</section>
+<output id="text-status"></output>
+<main id="text-rows"></main>
+
+<details id="lab">
+<summary>Open the sample and full-render comparison</summary>
 <p>Read a local text transcript, one non-empty line per message. Open a UTF-8 text file up to 8 MiB and 50,000 messages. No upload is required.</p>
 <p><label>Open transcript <input type="file" id="file" accept=".txt,text/plain"></label>
 <button id="demo">Use sample</button></p>
@@ -27,6 +40,9 @@
 <details><summary>What changes between runs?</summary>
 <p>Both modes retain every message as text. Visible range creates only nearby message elements, with eight extra rows on each side. Full conversation creates every element. For a fair comparison, reload between runs and alternate which mode goes first.</p>
 <p>Use full mode for browser Find, printing, copying across distant rows and screen reader checks. The lab uses fixed-height rows with internal scrolling for enlarged text. The reader does not modify live websites. Run data contains timings and counts only.</p></details>
+</details>
+<script src="chrome://browser/content/emberwingPages.js"></script>
+<script src="chrome://browser/content/emberwingTextView.js"></script>
 <script src="chrome://browser/content/aboutEmberwing.js"></script>
 </body>
 </html>

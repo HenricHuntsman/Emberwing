@@ -4,3 +4,5 @@
 
 browser.jar:
     builtin-addons/emberwing/ (extension/**)
+    content/browser/emberwingPages.js (extension/pages.js)
+    content/browser/emberwingTextView.js (extension/text-view.js)
