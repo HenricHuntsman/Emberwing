@@ -7,19 +7,19 @@
 
 Emberwing started with a frustrating problem on Fedora. A long conversation could take so much memory that reopening the tab became difficult. Our first engineering goal is to find where that memory goes and keep the browser responsive as the page grows.
 
-**Status · Experimental source build.** The first changes cover desktop branding and colours. Memory and responsiveness improvements still need to be measured.
+**Status · Experimental source build.** The current work covers desktop branding, build identity and a synthetic long-page test. Windows and macOS packaging remain unverified. Do not distribute the upstream Windows stub installer, which still targets Mozilla downloads. Memory and responsiveness improvements still need to be measured.
 
 ## Build on Linux
 
-From the root of this checkout, run the following commands. Choose the full desktop browser build when prompted. The first build downloads dependencies and can take considerable time.
+From a full checkout on Fedora or another supported Linux distribution, run the following command. Bootstrap installs build dependencies and may prompt for system packages. The source build uses one job at reduced priority.
 
 ```sh
-./mach bootstrap
-./mach build -j1
-./mach run
+bash emberwing/build-linux.sh --bootstrap
 ```
 
-Use a separate development profile. The build defaults to [Emberwing branding](browser/branding/unofficial/). An existing configuration that selects official branding will bypass it. See the [upstream build guide](https://firefox-source-docs.mozilla.org/setup/) for prerequisites.
+For subsequent builds, omit `--bootstrap`. The [Linux configuration](emberwing/linux.mozconfig) uses a separate `obj-emberwing` directory. After verifying the executable version, the script prints a launch command with a temporary profile. Close the test browser before removing its temporary directory.
+
+The default desktop application name is **Emberwing**, the vendor is **DragonHub** and the Linux executable is `obj-emberwing/dist/bin/emberwing`. The user agent retains Firefox compatibility. Upstream source paths, add-on identifiers and legal notices retain their existing names. Use the [upstream build guide](https://firefox-source-docs.mozilla.org/setup/) for prerequisites.
 
 ## Check the desktop experience
 
@@ -30,6 +30,8 @@ Use a separate development profile. The build defaults to [Emberwing branding](b
 The [desktop palette](browser/themes/shared/browser-colors.css) pairs a lavender tab strip with a violet focus ring in light mode. Dark mode uses midnight indigo and an amber focus ring.
 
 ## Help measure memory use
+
+Open the local [long-page test](emberwing/long-page.html) from disk in both browsers. Add 1,000 messages per click, up to 10,000. The timer measures elapsed time to the second animation frame after insertion, including message creation. It does not measure memory or typing latency. Keep the tab visible. Use `about:memory` in a separate tab to collect reports, then close the workload tab for the recovery measurement.
 
 Compare the same upstream revision and Emberwing with equivalent clean profiles, identical build settings and the same long page. Record three runs per build.
 

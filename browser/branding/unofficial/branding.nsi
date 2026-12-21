@@ -8,17 +8,17 @@
 
 # BrandFullNameInternal is used for some registry and file system values
 # instead of BrandFullName and typically should not be modified.
-!define BrandFullNameInternal "Mozilla Developer Preview"
-!define BrandFullName         "Mozilla Developer Preview"
-!define CompanyName           "mozilla.org"
-!define URLInfoAbout          "https://www.mozilla.org"
-!define HelpLink              "https://support.mozilla.org"
+!define BrandFullNameInternal "Emberwing"
+!define BrandFullName         "Emberwing"
+!define CompanyName           "DragonHub"
+!define URLInfoAbout          "https://github.com/HenricHuntsman/Emberwing"
+!define HelpLink              "https://github.com/HenricHuntsman/Emberwing#build-on-linux"
 
 !define URLStubDownloadX86 "https://download.mozilla.org/?os=win&lang=${AB_CD}&product=firefox-latest"
 !define URLStubDownloadAMD64 "https://download.mozilla.org/?os=win64&lang=${AB_CD}&product=firefox-latest"
 !define URLStubDownloadAArch64 "https://download.mozilla.org/?os=win64-aarch64&lang=${AB_CD}&product=firefox-latest"
-!define URLManualDownload "https://www.mozilla.org/${AB_CD}/firefox/installer-help/?channel=release&installer_lang=${AB_CD}"
-!define URLSystemRequirements "https://www.mozilla.org/firefox/system-requirements/"
+!define URLManualDownload "https://github.com/HenricHuntsman/Emberwing/releases"
+!define URLSystemRequirements "https://github.com/HenricHuntsman/Emberwing#build-on-linux"
 !define Channel "unofficial"
 
 # The installer's certificate name and issuer expected by the stub installer
@@ -60,5 +60,5 @@
 
 # UI Colors that can be customized for each channel
 !define COMMON_TEXT_COLOR 0xFFFFFF
-!define COMMON_BACKGROUND_COLOR 0x000000
+!define COMMON_BACKGROUND_COLOR 0x19132E
 !define INSTALL_INSTALLING_TEXT_COLOR 0xFFFFFF

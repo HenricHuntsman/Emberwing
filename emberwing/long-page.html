@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwing · Long page test</title>
+<style>
+  :root { color-scheme: light dark; font: 1rem/1.5 system-ui; }
+  body { margin: auto; max-width: 52rem; padding: 0 1rem; }
+  header { position: sticky; top: 0; background: Canvas; padding: 1rem 0; }
+  button, input { padding: .6rem; font: inherit; }
+  button { background: #6022ac; color: white; border: 0; border-radius: .5rem; }
+  output { display: block; margin: .6rem 0; }
+  article { border-top: 1px solid GrayText; padding-block: .7rem; }
+</style>
+<header>
+  <strong>Emberwing · Long page test</strong>
+  <p>Compare the same message count in each browser. Type while scrolling to check responsiveness.</p>
+  <button id="load">Add 1,000 messages</button>
+  <button id="clear">Clear</button>
+  <input aria-label="Typing test" placeholder="Type here" autocomplete="off">
+  <output id="result" aria-live="polite">0 messages</output>
+</header>
+<main></main>
+<script>
+  const list = document.querySelector("main");
+  const result = document.querySelector("#result");
+  const load = document.querySelector("#load");
+  const clear = document.querySelector("#clear");
+  load.onclick = () => {
+    load.disabled = clear.disabled = true;
+    const start = performance.now();
+    const batch = document.createDocumentFragment();
+    const count = list.childElementCount;
+    for (let i = 1; i <= 1000; i++) {
+      const row = document.createElement("article");
+      const heading = document.createElement("strong");
+      heading.textContent = "Message " + (count + i);
+      const body = document.createElement("p");
+      body.textContent = ("A local test of a long conversation. Scroll back to message " +
+        (count + i) + " and try selecting a sentence. ").repeat(5);
+      row.append(heading, body);
+      batch.append(row);
+    }
+    list.append(batch);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      result.textContent = list.childElementCount + " messages · last batch to second frame " +
+        Math.round(performance.now() - start) + " ms";
+      clear.disabled = false;
+      load.disabled = list.childElementCount >= 10000;
+    }));
+  };
+  clear.onclick = () => {
+    list.replaceChildren();
+    result.textContent = "0 messages";
+    load.disabled = false;
+  };
+</script>
+</html>
