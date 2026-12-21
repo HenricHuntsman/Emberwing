@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: light-dark(#faf8ff, #151126);
+  color: light-dark(#291c46, #faf8ff);
+}
+body { max-width: 48rem; margin: auto; padding: 1rem; }
+.popup { width: 19rem; }
+header, nav, form { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+header img { width: 2.6rem; }
+button, input, select, a {
+  font: inherit;
+  border: 1px solid light-dark(#c2addf, #7862a0);
+  border-radius: .55rem;
+  padding: .45rem .7rem;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+button, a { background: #6224ab; color: white; cursor: pointer; }
+.secondary { background: transparent; color: inherit; }
+button:disabled { opacity: .55; cursor: default; }
+.popup button { display: block; width: 100%; margin-bottom: .7rem; }
+:focus-visible { outline: 3px solid light-dark(#6726ae, #ffbe73); outline-offset: 2px; }
+article { border-top: 1px solid #84769d; padding: 1rem 0; }
+article p { white-space: pre-wrap; overflow-wrap: anywhere; margin: .4rem 0; }
+strong { color: light-dark(#6020aa, #ffb575); }
+form, nav, details { margin-block: 1rem; }

@@ -1,0 +1,7 @@
+@media screen {
+  :root:not([data-emberwing-paused]) main
+    :is(article, section):is([data-testid^="conversation-turn-"], [data-turn-id]):not(:focus-within) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 360px;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Emberwing · Long chats",
+  "version": "0.0.4",
+  "description": "Defer offscreen ChatGPT turns and open a local, paged text copy.",
+  "browser_specific_settings": {
+    "gecko": { "id": "long-chats@emberwing.local", "strict_min_version": "125.0" }
+  },
+  "browser_action": {
+    "default_title": "Emberwing · Long chats",
+    "default_popup": "popup.html",
+    "default_icon": "dragon.png"
+  },
+  "icons": { "64": "dragon.png" },
+  "commands": {
+    "_execute_browser_action": {
+      "suggested_key": { "default": "Alt+Shift+Y" }
+    }
+  },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "run_at": "document_start",
+    "css": ["live.css"],
+    "js": ["live.js"]
+  }],
+  "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; connect-src 'none'"
+}

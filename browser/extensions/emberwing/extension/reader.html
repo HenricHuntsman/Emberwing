@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emberwing · Conversation recovery</title>
+<link rel="stylesheet" href="ui.css">
+<body>
+<header><img src="dragon.png" alt=""><strong>EMBERWING / ALPHA004</strong></header>
+<h1>Conversation recovery</h1>
+<p id="notice" role="status">Choose an extracted conversations JSON file. It stays on this device.</p>
+<details id="importer" open>
+<summary>Read a local ChatGPT export</summary>
+<p>Choose the extracted JSON, not the ZIP. Select a conversation by title or date. Dates reflect local time. Only the selected branch's user and assistant text is shown.</p>
+<input type="file" accept=".json,application/json" id="file" aria-label="Conversations JSON">
+<p><select id="titles" aria-label="Choose conversation" hidden></select></p>
+</details>
+<section id="controls" hidden>
+<p>Check both ends before closing the original. Images, files, alternative replies and unsent drafts are excluded. Text downloads are unencrypted.</p>
+<form id="find"><input type="search" id="term" placeholder="Search all messages" aria-label="Search all messages" required><button>Find next</button></form>
+<nav><button id="first">First</button><button id="prev">Previous</button><button id="next">Next</button><button id="last">Last</button><button id="save" class="secondary">Save text</button></nav>
+<output id="range"></output>
+</section>
+<main></main>
+<script src="export.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
