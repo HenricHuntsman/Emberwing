@@ -9,6 +9,10 @@ Emberwing started with a frustrating problem on Fedora. A long conversation coul
 
 **Status · Experimental source build.** The current work covers desktop branding, build identity and a synthetic long-page test. Windows and macOS packaging remain unverified. Do not distribute the upstream Windows stub installer, which still targets Mozilla downloads. Memory and responsiveness improvements still need to be measured.
 
+## Alpha007 · Install on Fedora x86_64
+
+From this checkout run `python3 emberwing/Emberwing-Alpha007.py install --source .` as a regular user. The [Fedora installer](emberwing/Alpha007.md) builds from source and creates a separate desktop launcher. Native Fedora execution is pending.
+
 ## Alpha006 · Live ChatGPT comparison
 
 Use `about:emberwing` for file-backed reading. On ChatGPT press **Alt+Shift+Y → Show newest 20 turns** for an optional compact view. Earlier messages remain in the site's memory.
