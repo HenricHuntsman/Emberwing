@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation lab · Emberwing</title>
+<style>
+  :root { font: 100%/1.5 system-ui,sans-serif; color-scheme: light dark;
+    --paper:light-dark(#faf8ff,#100c20); --panel:light-dark(white,#201935);
+    --line:light-dark(#d8cfea,#49346c); --accent:light-dark(#6022ac,#ffb478);
+    background:var(--paper); color:light-dark(#251943,#faf8ff) }
+  body { max-width:60rem; margin:auto; padding:1rem }
+  header,nav,form,footer { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem }
+  h1 { font-size:clamp(1.5rem,5vw,2.2rem); margin:0; letter-spacing:-.04em }
+  header img { width:3.7rem }
+  small,strong { color:var(--accent) }
+  button,input,select { font:inherit; padding:.45rem .75rem; border-radius:.6rem;
+    background:var(--panel); color:inherit; border:1px solid var(--line); max-width:100%; box-sizing:border-box }
+  button { cursor:pointer }
+  button[aria-pressed=true],button[type=submit] { background:#6022ac; color:white }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  form,footer { margin:1rem 0 }
+  #stats { display:block; font-variant-numeric:tabular-nums; font-weight:600; padding:.7rem 0 }
+  #feed { overflow:auto; height:54vh; min-height:14rem; background:var(--panel);
+    border:1px solid var(--line); border-radius:1rem; overflow-anchor:none }
+  article { box-sizing:border-box; padding:1rem; border-bottom:1px solid var(--line); overflow:auto }
+  article p { margin:.35rem 0 }
+  article[aria-current=true] { box-shadow:inset 4px 0 var(--accent) }
+  #query { flex:1; min-width:9rem }
+  #notice { min-height:1.5rem }
+</style>
+<header><img src="../docs/readme/emberwing.png" alt=""><div><small>EMBERWING / EXPERIMENT 01</small><h1>Conversation lab</h1></div></header>
+<p>One synthetic conversation, two ways to display it. Switch modes at any message. All text stays in this tab.</p>
+<nav aria-label="Rendering mode">
+  <button id="windowed" aria-pressed="true">Visible range</button>
+  <button id="full" aria-pressed="false">Full conversation</button>
+  <label>Messages <select id="size"><option>1000</option><option selected>10000</option></select></label>
+</nav>
+<form id="search">
+  <input id="query" aria-label="Find text in all messages" placeholder="Try “lighthouse” or “Message 8765”" required>
+  <button type="submit">Find next</button>
+  <button type="button" id="first">First</button><button type="button" id="last">Last</button>
+</form>
+<div id="notice" role="status"></div>
+<section id="feed" tabindex="0" aria-label="Synthetic conversation" role="list"></section>
+<output id="stats"></output>
+<footer><button id="save">Save run data</button><span>Timings include two animation frames. Memory is not measured.</span></footer>
+<details><summary>What changes between runs?</summary>
+<p>Both modes retain every message as text. Visible range creates only nearby message elements, with eight extra rows on each side. Full conversation creates every element. For a fair comparison, reload between runs and alternate which mode goes first.</p>
+<p>Use full mode for browser Find, printing, copying across distant rows and screen reader checks. The lab uses fixed-height rows with internal scrolling for enlarged text. It does not modify other websites.</p></details>
+<script>
+  const el = id => document.getElementById(id);
+  const feed = el("feed");
+  const runs = [];
+  let messages, height, windowed = true, selected = -1, lastQuery = "";
+  let previous = "", revision = 0, frame = 0, elapsed = null;
+  function range(n, top, viewport, row, compact) {
+    if (!compact) return [0, n];
+    return [Math.max(0, Math.floor(top / row) - 8),
+      Math.min(n, Math.ceil((top + viewport) / row) + 8)];
+  }
+  function findNext(data, query, start) {
+    for (let step = 1; step <= data.length; step++) {
+      const i = (start + step) % data.length;
+      if (data[i].toLowerCase().includes(query)) return i;
+    }
+    return -1;
+  }
+  function stats() {
+    el("stats").textContent = feed.querySelectorAll("article").length + " of " +
+      messages.length.toLocaleString() + " message elements mounted · " +
+      (elapsed === null ? "Rendering…" : elapsed + " ms at last mode or size change");
+  }
+  function render(top) {
+    const n = messages.length;
+    const [a,b] = range(n, top, feed.clientHeight, height, windowed);
+    const key = a + "/" + b;
+    if (key === previous) return;
+    previous = key;
+    const fragment = document.createDocumentFragment();
+    function space(count) {
+      const spacer = document.createElement("div");
+      spacer.setAttribute("aria-hidden","true");
+      spacer.style.height = count * height + "px";
+      fragment.append(spacer);
+    }
+    space(a);
+    for (let i = a; i < b; i++) {
+      const row = document.createElement("article");
+      row.style.height = height + "px";
+      row.setAttribute("role","listitem");
+      row.setAttribute("aria-posinset", i + 1);
+      row.setAttribute("aria-setsize", n);
+      if (i === selected) row.setAttribute("aria-current","true");
+      const title = document.createElement("strong");
+      title.textContent = "Message " + (i + 1);
+      const body = document.createElement("p");
+      body.textContent = messages[i].split(" · ")[1];
+      row.append(title,body);
+      fragment.append(row);
+    }
+    space(n-b);
+    feed.replaceChildren(fragment);
+    stats();
+  }
+  function rebuild(compact, reset = false) {
+    const token = ++revision;
+    const anchor = reset ? 0 : Math.floor(feed.scrollTop / height);
+    height = feed.clientWidth < 550 ? 236 : 154;
+    windowed = compact;
+    el("windowed").setAttribute("aria-pressed", compact);
+    el("full").setAttribute("aria-pressed", !compact);
+    previous = "";
+    elapsed = null;
+    const start = performance.now();
+    render(anchor * height);
+    feed.scrollTop = anchor * height;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (revision !== token) return;
+      elapsed = Math.round(performance.now()-start);
+      runs.push({mode: compact ? "visible" : "full", messages:messages.length,
+        mounted:feed.querySelectorAll("article").length, width:feed.clientWidth,
+        height:feed.clientHeight, secondFrameMs:elapsed});
+      stats();
+    }));
+  }
+  function reset() {
+    selected = -1;
+    lastQuery = "";
+    el("notice").textContent = "";
+    messages = Array.from({length:Number(el("size").value)}, (_,i) =>
+      "Message " + (i+1) + " · " + (i % 997 === 996 ?
+        "The lighthouse came into view just after sunset. " :
+        "A notebook from the coast records the weather each hour. ") +
+      "Observation " + (i+1) + " reports a sea breeze and a temperature of " + (16+i%12) + " °C.");
+    rebuild(windowed,true);
+  }
+  function jump(i) {
+    selected = i;
+    feed.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    feed.scrollTop = i * height;
+    render(feed.scrollTop);
+    feed.querySelector('[aria-posinset="' + (i+1) + '"]')?.setAttribute("aria-current","true");
+    el("notice").textContent = "Message " + (i+1) + " of " + messages.length;
+  }
+  feed.onscroll = () => {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; render(feed.scrollTop); });
+  };
+  el("size").onchange = reset;
+  el("windowed").onclick = () => rebuild(true);
+  el("full").onclick = () => rebuild(false);
+  el("first").onclick = () => jump(0);
+  el("last").onclick = () => jump(messages.length-1);
+  el("search").onsubmit = event => {
+    event.preventDefault();
+    const query = el("query").value.trim().toLowerCase();
+    if (!query) return;
+    const match = findNext(messages,query,query === lastQuery ? selected : -1);
+    lastQuery = query;
+    if (match >= 0) jump(match);
+    else el("notice").textContent = "No matching message.";
+  };
+  el("save").onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(runs,null,2)],{type:"application/json"}));
+    link.download = "emberwing-runs.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href),10000);
+  };
+  window.addEventListener("resize", () => rebuild(windowed));
+  reset();
+</script>
+</html>

@@ -29,6 +29,12 @@ The default desktop application name is **Emberwing**, the vendor is **DragonHub
 
 The [desktop palette](browser/themes/shared/browser-colors.css) pairs a lavender tab strip with a violet focus ring in light mode. Dark mode uses midnight indigo and an amber focus ring.
 
+## Compare two rendering strategies
+
+Open [Conversation lab](emberwing/conversation-lab.html) from a local checkout. Switch between rendering every message and rendering only the visible range plus eight extra rows on each side. Use the lab search for “lighthouse” to jump to messages outside the visible range. Use **Save run data** to download local JSON with row counts and timings.
+
+This is a synthetic web page experiment. It retains the message text in both modes. It does not change the Gecko engine or measure RAM. Before applying the idea to real sites, test native Find, accessibility, text selection, dynamic heights and scroll restoration. Run the logic checks with `node emberwing/test-conversation-lab.cjs`.
+
 ## Help measure memory use
 
 Open the local [long-page test](emberwing/long-page.html) from disk in both browsers. Add 1,000 messages per click, up to 10,000. The timer measures elapsed time to the second animation frame after insertion, including message creation. It does not measure memory or typing latency. Keep the tab visible. Use `about:memory` in a separate tab to collect reports, then close the workload tab for the recovery measurement.
