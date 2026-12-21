@@ -2,15 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-@media not ((prefers-contrast) and (prefers-color-scheme: light)) {
+@media not ((prefers-contrast) or (forced-colors)) {
   #aboutDialogContainer {
-    background-color: #130829;
-    color: #fff;
-    color-scheme: dark;
+    background-color: light-dark(#faf8ff, #19132e);
+    color: light-dark(#251943, #faf8ff);
+    color-scheme: light dark;
   }
 
   #bottomBox {
-    background-color: hsla(235, 43%, 10%, 0.5);
+    background-color: light-dark(#e9e2fa, #100c20);
   }
 }
 

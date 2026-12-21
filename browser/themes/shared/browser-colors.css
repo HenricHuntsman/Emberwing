@@ -77,3 +77,20 @@
     }
   }
 }
+
+/* Emberwing desktop palette. Keep private windows and external themes distinct. */
+@media not ((forced-colors) or (prefers-contrast)) {
+  :root:is([theme-in-app], :not([lwtheme])):not([privatebrowsingmode]) {
+    --toolbox-background-color: light-dark(#e9e2fa, #19132e);
+    --toolbox-text-color: light-dark(#251943, #faf8ff);
+    --toolbox-background-color-inactive: light-dark(#eeeaf6, #201c30);
+    --toolbox-text-color-inactive: light-dark(#504565, #d4cde6);
+    --toolbar-background-color: light-dark(#faf8ff, #292043);
+    --toolbar-text-color: light-dark(#251943, #faf8ff);
+    --tab-background-color-selected: light-dark(#fff, #49346c);
+    --tab-text-color-selected: light-dark(#461b81, #fff);
+    --toolbar-field-background-color: light-dark(#fff, #100c20);
+    --toolbar-field-text-color: light-dark(#251943, #faf8ff);
+    --toolbar-field-border-color-focus: light-dark(#7025be, #ffac65);
+  }
+}
