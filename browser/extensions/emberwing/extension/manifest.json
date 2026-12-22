@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Emberwing · Long chats",
-  "version": "0.0.6",
+  "version": "0.0.12",
   "description": "Defer offscreen ChatGPT turns and open a local, paged text copy.",
   "browser_specific_settings": {
     "gecko": { "id": "long-chats@emberwing.local", "strict_min_version": "125.0" }

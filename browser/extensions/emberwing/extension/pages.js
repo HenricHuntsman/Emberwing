@@ -32,29 +32,60 @@ async function indexLines(file, cancelled = () => false, progress = () => {}) {
     const text = await file.slice(offsets[page], offsets[page + 1]).text();
     return text.replace(/\n$/, "").split("\n").map(s => s.replace(/\r$/, ""));
   }
+  async function* scan(begin, until, stop) {
+    let p = Math.floor(begin / 20);
+    while (p * 20 < until && !stop()) {
+      let end = p + 1;
+      while (end * 20 < until && offsets[end + 1] - offsets[p] <= chunk) end++;
+      const block = await file.slice(offsets[p], offsets[end]).text();
+      if (stop()) return;
+      const rows = block.split("\n");
+      yield {rows, base: p * 20, limit: Math.min(end * 20, until)};
+      p = end;
+    }
+  }
   async function search(term, previous = -1, stop = () => false) {
-    const key = term.toLowerCase();
-    if (!key) return -1;
-    const first = Math.floor((previous + 1) / 20);
-    for (let pass = 0; pass < 2; pass++) {
-      const until = pass ? previous + 1 : count;
-      let p = pass ? 0 : first;
-      while (p * 20 < until) {
+    const key = term.trim().toLowerCase();
+    if (!key || previous >= count || previous < -1) return -1;
+    for (const [start, end] of [[previous + 1, count], [0, previous + 1]]) {
+      for await (const {rows, base, limit} of scan(start, end, stop)) {
         if (stop()) return -1;
-        let end = p + 1;
-        while (end * 20 < until && offsets[end + 1] - offsets[p] <= chunk) end++;
-        const block = await file.slice(offsets[p], offsets[end]).text();
-        let number = p * 20;
-        for (const row of block.split("\n")) {
-          if (number >= until) break;
-          if ((pass || number > previous) && row.toLowerCase().includes(key)) return number;
-          number++;
+        for (let i = Math.max(0, start - base); base + i < limit; i++) {
+          if (rows[i].toLowerCase().includes(key)) return base + i;
         }
-        p = end;
       }
     }
     return -1;
   }
-  return { count, pages: offsets.length - 1, read, search };
+  async function passages(query, stop = () => false) {
+    const terms = [...new Set(query.slice(0, 256).toLowerCase().split(/\s+/).filter(Boolean))].slice(0, 8);
+    const hits = [];
+    if (!terms.length) return hits;
+    for await (const {rows, base, limit} of scan(0, count, stop)) {
+      for (let number = base; number < limit; number++) {
+        const row = rows[number - base].replace(/\r$/, "");
+        if (stop()) return [];
+        const lower = row.toLowerCase();
+        let score = 0, first = Infinity;
+        for (const word of terms) {
+          const pos = lower.indexOf(word);
+          if (pos >= 0) {
+            score++;
+            first = Math.min(first, pos);
+          }
+        }
+        if (!score || (hits.length === 5 && hits[4].score >= score)) continue;
+        const start = Math.max(0, first - 100);
+        const excerpt = (start ? "…" : "") + row.slice(start, start + 480) +
+          (start + 480 < row.length ? "…" : "");
+        hits.push({number, score, excerpt});
+        hits.sort((a, b) => b.score - a.score || a.number - b.number);
+        if (hits.length > 5) hits.pop();
+        if (hits.length === 5 && hits[4].score === terms.length) return hits;
+      }
+    }
+    return stop() ? [] : hits;
+  }
+  return { count, pages: offsets.length - 1, read, search, passages };
 }
 if (typeof module !== "undefined" && module.exports) module.exports = { indexLines };

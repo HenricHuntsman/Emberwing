@@ -9,6 +9,20 @@ Emberwing started with a frustrating problem on Fedora. A long conversation coul
 
 **Status · Experimental source build.** The current work covers desktop branding, build identity and a synthetic long-page test. Windows and macOS packaging remain unverified. Do not distribute the upstream Windows stub installer, which still targets Mozilla downloads. Memory and responsiveness improvements still need to be measured.
 
+## Alpha012 · Local reader and desktop identity
+
+The reader adds paged search and an editable prompt draft. Review the draft before sharing it. The extension does not send the draft to a model. The Fedora menu check confirmed that the Emberwing 164.0a1 launcher and packaged icon matched. Live browser performance and a fresh build of this revision are still unverified.
+
+Run from the source root with Node.js and Python 3.
+
+```bash
+node emberwing/tests/reader-check.cjs
+node emberwing/tests/reader-dom.cjs
+python3 emberwing/Emberwing-Alpha012.py audit --src .
+```
+
+The [Fedora helper](emberwing/Emberwing-Alpha012.py) also supports build, menu and restore. Menu mode expects an existing managed launcher. Keep the report directory for rollback. The browser branding changes and extension have separate revision histories.
+
 ## Alpha007 · Install on Fedora x86_64
 
 From this checkout run `python3 emberwing/Emberwing-Alpha007.py install --source .` as a regular user. The [Fedora installer](emberwing/Alpha007.md) builds from source and creates a separate desktop launcher. Native Fedora execution is pending.

@@ -123,4 +123,4 @@ experimental-features-copy-clean-link-description = Automatically scrub clutter 
 # Custom widgets are widgets that people create by describing them to AI.
 experimental-features-custom-widgets =
     .label = Custom widgets
-experimental-features-custom-widgets-description = Build widgets for your homepage or sidebar by simply describing what you want, like a habit tracker or word counter. For your privacy, Mozilla can’t access your widgets.<br/><a data-l10n-name="learn-more">Learn more</a><br/><a data-l10n-name="connect">Share feedback</a>
+experimental-features-custom-widgets-description = Build widgets for your homepage or sidebar by simply describing what you want, like a habit tracker or word counter.<br/><a data-l10n-name="learn-more">Learn more</a><br/><a data-l10n-name="connect">Share feedback</a>

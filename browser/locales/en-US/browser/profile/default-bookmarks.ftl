@@ -10,7 +10,7 @@ default-bookmarks-title = Bookmarks
 default-bookmarks-heading = Bookmarks
 
 # Firefox links folder name
-default-bookmarks-firefox-heading = Mozilla Firefox
+default-bookmarks-firefox-heading = Upstream browser resources
 
 # link title for https://www.mozilla.org/firefox/help/
 default-bookmarks-firefox-get-help = Get Help
@@ -22,7 +22,7 @@ default-bookmarks-firefox-customize = Customize Firefox
 default-bookmarks-firefox-community = Get Involved
 
 # link title for https://www.mozilla.org/about/
-default-bookmarks-firefox-about = About Us
+default-bookmarks-firefox-about = About Mozilla
 
 # Firefox Nightly links folder name
 default-bookmarks-nightly-heading = Firefox Nightly Resources
