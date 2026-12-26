@@ -1,0 +1,15 @@
+test_atomic_write (test_report.TestReport.test_atomic_write) ... ok
+test_cgroup_math (test_report.TestReport.test_cgroup_math) ... ok
+test_failure_counts (test_report.TestReport.test_failure_counts) ... ok
+test_fixture (test_report.TestReport.test_fixture) ... ok
+test_html (test_report.TestReport.test_html) ... ok
+test_invalid_measurements (test_report.TestReport.test_invalid_measurements) ... ok
+test_no_pair (test_report.TestReport.test_no_pair) ... ok
+test_offline_isolation (test_report.TestReport.test_offline_isolation) ... ok
+test_paired_math (test_report.TestReport.test_paired_math) ... ok
+test_turn_mismatch_and_failed (test_report.TestReport.test_turn_mismatch_and_failed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+OK
