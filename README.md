@@ -11,6 +11,8 @@ Emberwing started with a frustrating problem on Fedora. A long conversation coul
 
 ## Alpha012 · Local reader and desktop identity
 
+[Christmas benchmark checkpoint · 26 December 2026](emberwing/Alpha012-Christmas-benchmark.md) separates the offline reader result from the pending live Fedora comparison.
+
 The reader adds paged search and an editable prompt draft. Review the draft before sharing it. The extension does not send the draft to a model. The Fedora menu check confirmed that the Emberwing 164.0a1 launcher and packaged icon matched. Live browser performance and a fresh build of this revision are still unverified.
 
 Run from the source root with Node.js and Python 3.
