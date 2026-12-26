@@ -1,0 +1,518 @@
+{
+  "synthetic": true,
+  "environment": {
+    "OS": "synthetic <template>"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "live": {
+        "firefox": {
+          "status": "ok",
+          "verified": true,
+          "turns": 100,
+          "baseline": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "loaded": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "load_s": 10,
+          "response_s": [
+            2,
+            4,
+            3
+          ]
+        },
+        "emberwing-default": {
+          "status": "ok",
+          "verified": true,
+          "turns": 100,
+          "baseline": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "loaded": [
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150
+          ],
+          "load_s": 8,
+          "response_s": [
+            2,
+            4,
+            3
+          ]
+        },
+        "emberwing-recent": {
+          "status": "ok",
+          "verified": true,
+          "turns": 100,
+          "baseline": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "loaded": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "load_s": 10,
+          "response_s": [
+            2,
+            4,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "live": {
+        "firefox": {
+          "status": "ok",
+          "verified": true,
+          "turns": 100,
+          "baseline": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "loaded": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "load_s": 10,
+          "response_s": [
+            2,
+            4,
+            3
+          ]
+        },
+        "emberwing-default": {
+          "status": "ok",
+          "verified": true,
+          "turns": 100,
+          "baseline": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "loaded": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "load_s": 10,
+          "response_s": [
+            2,
+            4,
+            3
+          ]
+        },
+        "emberwing-recent": {
+          "status": "ok",
+          "verified": true,
+          "turns": 101,
+          "baseline": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "loaded": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "load_s": 10,
+          "response_s": [
+            2,
+            4,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "round": 3,
+      "live": {
+        "firefox": {
+          "status": "ok",
+          "verified": true,
+          "turns": 100,
+          "baseline": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "loaded": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "load_s": 10,
+          "response_s": [
+            2,
+            4,
+            3
+          ]
+        },
+        "emberwing-default": {
+          "status": "failed",
+          "stage": "load",
+          "reason": "timeout"
+        },
+        "emberwing-recent": {
+          "status": "pending"
+        }
+      },
+      "offline": {
+        "status": "ok",
+        "verified": true,
+        "baseline": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "loaded": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ],
+        "index_s": 3,
+        "page_s": 1,
+        "search_s": 2,
+        "draft_s": 4
+      }
+    }
+  ],
+  "summary": {
+    "live": {
+      "firefox": {
+        "attempted": 3,
+        "valid": 3,
+        "scheduled": 3,
+        "medians": {
+          "loaded_MiB": 200.0,
+          "incremental_MiB": 100.0,
+          "peak_sampled_MiB": 200,
+          "load_s": 10,
+          "response_s": 3
+        }
+      },
+      "emberwing-default": {
+        "attempted": 3,
+        "valid": 2,
+        "scheduled": 3,
+        "medians": {
+          "loaded_MiB": 135.0,
+          "incremental_MiB": 45.0,
+          "peak_sampled_MiB": 135.0,
+          "load_s": 9.0,
+          "response_s": 3.0
+        }
+      },
+      "emberwing-recent": {
+        "attempted": 2,
+        "valid": 2,
+        "scheduled": 3,
+        "medians": {
+          "loaded_MiB": 160.0,
+          "incremental_MiB": 70.0,
+          "peak_sampled_MiB": 160.0,
+          "load_s": 10.0,
+          "response_s": 3.0
+        }
+      }
+    },
+    "comparisons": {
+      "firefox vs emberwing-default": {
+        "n": 2,
+        "pairs": [
+          {
+            "round": 1,
+            "turns": 100,
+            "left": {
+              "loaded_MiB": 200.0,
+              "incremental_MiB": 100.0,
+              "peak_sampled_MiB": 200,
+              "load_s": 10,
+              "response_s": 3
+            },
+            "right": {
+              "loaded_MiB": 150.0,
+              "incremental_MiB": 70.0,
+              "peak_sampled_MiB": 150,
+              "load_s": 8,
+              "response_s": 3
+            },
+            "saved_MiB": 50.0,
+            "saved_percent": 25.0,
+            "incremental_saved_MiB": 30.0,
+            "load_saved_s": 2,
+            "response_saved_s": 0
+          },
+          {
+            "round": 2,
+            "turns": 100,
+            "left": {
+              "loaded_MiB": 100.0,
+              "incremental_MiB": 0.0,
+              "peak_sampled_MiB": 100,
+              "load_s": 10,
+              "response_s": 3
+            },
+            "right": {
+              "loaded_MiB": 120.0,
+              "incremental_MiB": 20.0,
+              "peak_sampled_MiB": 120,
+              "load_s": 10,
+              "response_s": 3
+            },
+            "saved_MiB": -20.0,
+            "saved_percent": -20.0,
+            "incremental_saved_MiB": -20.0,
+            "load_saved_s": 0,
+            "response_saved_s": 0
+          }
+        ],
+        "excluded": [
+          {
+            "round": 3,
+            "reason": "missing, failed or unconfirmed workload"
+          }
+        ],
+        "medians": {
+          "saved_MiB": 15.0,
+          "saved_percent": 2.5,
+          "incremental_saved_MiB": 5.0,
+          "load_saved_s": 1.0,
+          "response_saved_s": 0.0
+        }
+      },
+      "firefox vs emberwing-recent": {
+        "n": 1,
+        "pairs": [
+          {
+            "round": 1,
+            "turns": 100,
+            "left": {
+              "loaded_MiB": 200.0,
+              "incremental_MiB": 100.0,
+              "peak_sampled_MiB": 200,
+              "load_s": 10,
+              "response_s": 3
+            },
+            "right": {
+              "loaded_MiB": 120.0,
+              "incremental_MiB": 40.0,
+              "peak_sampled_MiB": 120,
+              "load_s": 10,
+              "response_s": 3
+            },
+            "saved_MiB": 80.0,
+            "saved_percent": 40.0,
+            "incremental_saved_MiB": 60.0,
+            "load_saved_s": 0,
+            "response_saved_s": 0
+          }
+        ],
+        "excluded": [
+          {
+            "round": 2,
+            "reason": "turn counts differ"
+          },
+          {
+            "round": 3,
+            "reason": "missing, failed or unconfirmed workload"
+          }
+        ],
+        "medians": {
+          "saved_MiB": 80.0,
+          "saved_percent": 40.0,
+          "incremental_saved_MiB": 60.0,
+          "load_saved_s": 0,
+          "response_saved_s": 0
+        }
+      },
+      "emberwing-default vs emberwing-recent": {
+        "n": 1,
+        "pairs": [
+          {
+            "round": 1,
+            "turns": 100,
+            "left": {
+              "loaded_MiB": 150.0,
+              "incremental_MiB": 70.0,
+              "peak_sampled_MiB": 150,
+              "load_s": 8,
+              "response_s": 3
+            },
+            "right": {
+              "loaded_MiB": 120.0,
+              "incremental_MiB": 40.0,
+              "peak_sampled_MiB": 120,
+              "load_s": 10,
+              "response_s": 3
+            },
+            "saved_MiB": 30.0,
+            "saved_percent": 20.0,
+            "incremental_saved_MiB": 30.0,
+            "load_saved_s": -2,
+            "response_saved_s": 0
+          }
+        ],
+        "excluded": [
+          {
+            "round": 2,
+            "reason": "turn counts differ"
+          },
+          {
+            "round": 3,
+            "reason": "missing, failed or unconfirmed workload"
+          }
+        ],
+        "medians": {
+          "saved_MiB": 30.0,
+          "saved_percent": 20.0,
+          "incremental_saved_MiB": 30.0,
+          "load_saved_s": -2,
+          "response_saved_s": 0
+        }
+      }
+    },
+    "offline": {
+      "scheduled": 1,
+      "attempted": 1,
+      "valid": 1,
+      "medians": {
+        "index_s": 3,
+        "page_s": 1,
+        "search_s": 2,
+        "draft_s": 4,
+        "loaded_MiB": 70.0,
+        "incremental_MiB": 20.0,
+        "peak_sampled_MiB": 70
+      }
+    }
+  }
+}
