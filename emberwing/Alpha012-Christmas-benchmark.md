@@ -1,6 +1,6 @@
 # Emberwing — Alpha012 Christmas benchmark checkpoint
 
-26 December 2026 (AEDT). The [Alpha012 source change](https://github.com/HenricHuntsman/Emberwing/commit/a3442a5b223894baa2e9e29e3742698ff0c5364e) implements the paged reader, desktop checks and branding. [Recovery commit](https://github.com/HenricHuntsman/Emberwing/commit/f32b4acb4fc3f43183ed2c0bd0e732433cb629bf) preserves December 22–23 helpers. The Fedora benchmark kit was prepared as a separate saved artifact; its contents have not been imported by this documentation commit.
+26 December 2026 (AEDT). The [Alpha012 source change](https://github.com/HenricHuntsman/Emberwing/commit/a3442a5b223894baa2e9e29e3742698ff0c5364e) implements the paged reader, desktop checks and branding. [Recovery commit](https://github.com/HenricHuntsman/Emberwing/commit/f32b4acb4fc3f43183ed2c0bd0e732433cb629bf) preserves December 22–23 helpers. The Fedora benchmark kit is now preserved as [benchmark-alpha012](benchmark-alpha012/README.md), including the exact recovered source, test script and synthetic examples. On 26 December the 10 reporting tests were independently rerun successfully in an isolated Linux workspace. No live browser measurements were performed by that rerun.
 
 ## Measurement contract
 
